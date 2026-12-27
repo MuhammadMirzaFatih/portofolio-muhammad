@@ -255,7 +255,7 @@ export function SlidingTabs<T extends string>({
         ref={containerRef}
         role="tablist"
         aria-label={ariaLabel}
-        className="relative inline-flex items-center gap-1 p-1 sm:p-1.5 rounded-xl bg-paper-100 border border-rule-200 mx-auto"
+        className="relative inline-flex items-center gap-1 p-1 sm:p-1.5 rounded-xl bg-paper-100/90 backdrop-blur-md border border-rule-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] mx-auto"
       >
         <span
           aria-hidden="true"
@@ -264,7 +264,7 @@ export function SlidingTabs<T extends string>({
             width: `${indicator.width}px`,
             transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
           }}
-          className="absolute top-1 bottom-1 sm:top-1.5 sm:bottom-1.5 left-1 rounded-lg bg-ink-900 shadow-sm transition-all duration-300 pointer-events-none"
+          className="absolute top-1 bottom-1 sm:top-1.5 sm:bottom-1.5 left-1 rounded-lg bg-ink-900/95 backdrop-blur-md border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_-3px_rgba(17,19,24,0.25)] transition-all duration-300 pointer-events-none"
         />
 
         {tabs.map((tab) => {

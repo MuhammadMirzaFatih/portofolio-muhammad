@@ -12,7 +12,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-rule-200 bg-paper-50 py-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+    <footer className="border-t border-rule-200 bg-paper-50 py-10 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-500">
           <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">

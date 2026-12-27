@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, X, FileText } from "lucide-react";
+import { Menu, X, FileText, Home, User, FolderKanban, Briefcase, Mail } from "lucide-react";
 import { DownloadProgressLink } from "@/components/MotionPrimitives";
 
 interface NavbarProps {
@@ -22,11 +22,11 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
   });
 
   const navLinks = [
-    { label: "Beranda", href: "#beranda" },
-    { label: "Tentang", href: "#tentang" },
-    { label: "Proyek", href: "#proyek" },
-    { label: "Pengalaman", href: "#pengalaman" },
-    { label: "Kontak", href: "#kontak" },
+    { id: "beranda", label: "Beranda", href: "#beranda", icon: Home },
+    { id: "tentang", label: "Tentang", href: "#tentang", icon: User },
+    { id: "proyek", label: "Proyek", href: "#proyek", icon: FolderKanban },
+    { id: "pengalaman", label: "Pengalaman", href: "#pengalaman", icon: Briefcase },
+    { id: "kontak", label: "Kontak", href: "#kontak", icon: Mail },
   ];
 
   const updatePill = useCallback(() => {
@@ -102,13 +102,14 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 w-full max-w-[100vw] z-50 transition-all duration-300 pt-[env(safe-area-inset-top)] ${
-        scrolled
-          ? "bg-paper-50/92 backdrop-blur-md border-b border-rule-200"
-          : "bg-paper-50/80 backdrop-blur-sm border-b border-transparent"
-      }`}
-    >
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 w-full max-w-[100vw] z-50 transition-all duration-300 pt-[env(safe-area-inset-top)] ${
+          scrolled
+            ? "bg-paper-50/92 backdrop-blur-md border-b border-rule-200"
+            : "bg-paper-50/80 backdrop-blur-sm border-b border-transparent"
+        }`}
+      >
       <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-[72px] gap-2 sm:gap-3">
           {/* Brand Monogram */}
@@ -131,10 +132,10 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
             </div>
           </a>
 
-          {/* Desktop Navigation with Sliding Indicator */}
+          {/* Desktop Navigation with 01 Glass Lens Sliding Indicator */}
           <nav
             ref={navContainerRef}
-            className="hidden lg:flex items-center gap-0.5 relative p-1 rounded-xl bg-paper-100 border border-rule-200"
+            className="hidden lg:flex items-center gap-0.5 relative p-1 rounded-full bg-paper-100/85 backdrop-blur-md border border-rule-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
             aria-label="Navigasi Utama"
           >
             {pillStyle.width > 0 && (
@@ -145,23 +146,22 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
                   width: `${pillStyle.width}px`,
                   transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className="absolute top-1 bottom-1 left-1 rounded-lg bg-white border border-rule-200 shadow-sm transition-all duration-300 pointer-events-none"
+                className="absolute top-1 bottom-1 left-1 rounded-full bg-white/85 backdrop-blur-md border border-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(17,19,24,0.09)] ring-1 ring-ink-900/5 transition-all duration-300 pointer-events-none"
               />
             )}
 
             {navLinks.map((link) => {
-              const id = link.href.replace("#", "");
-              const isActive = activeSection === id;
+              const isActive = activeSection === link.id;
               return (
                 <a
                   key={link.href}
                   ref={(el) => {
-                    linkRefs.current[id] = el;
+                    linkRefs.current[link.id] = el;
                   }}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative z-10 px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-200 btn-squeeze ${
-                    isActive ? "text-ink-900 font-semibold" : "text-ink-500 hover:text-ink-900"
+                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-200 btn-squeeze ${
+                    isActive ? "text-studio-700 font-semibold" : "text-ink-500 hover:text-ink-900"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
@@ -266,5 +266,46 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
         </div>
       )}
     </header>
+
+      {/* Mobile & Tablet Bottom Floating 04 Name Pill Navigation (< lg) */}
+      {!mobileMenuOpen && (
+        <nav
+          aria-label="Navigasi Cepat Ponsel"
+          className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 lg:hidden max-w-[calc(100vw-24px)]"
+        >
+          <div className="flex items-center gap-1 p-1.5 rounded-full bg-white/85 backdrop-blur-xl border border-rule-200/90 shadow-[0_10px_28px_-6px_rgba(17,19,24,0.14),inset_0_1px_0_rgba(255,255,255,0.9)]">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  aria-label={link.label}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex items-center justify-center rounded-full min-h-[38px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] btn-squeeze ${
+                    isActive
+                      ? "bg-ink-900 text-white px-3.5 gap-1.5 shadow-sm"
+                      : "text-ink-500 hover:text-ink-900 hover:bg-paper-100 px-2.5 min-w-[38px]"
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span
+                    className={`grid transition-[grid-template-columns,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0"
+                    }`}
+                  >
+                    <span className="overflow-hidden whitespace-nowrap text-[11px] font-semibold">
+                      {link.label}
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+    </>
   );
 }
