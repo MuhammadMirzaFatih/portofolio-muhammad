@@ -1,8 +1,44 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { GraduationCap, Award, CheckCircle2 } from "lucide-react";
 import { Reveal, ScrollHighlightText, ShimmerImage } from "@/components/MotionPrimitives";
+
+interface ToolBadgeItem {
+  name: string;
+  icons: string[];
+}
+
+function ToolChip({
+  item,
+  compact = false,
+}: {
+  item: ToolBadgeItem;
+  compact?: boolean;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-lg bg-paper-50 hover:bg-white border border-rule-200 hover:border-rule-300 text-ink-900 transition-colors ${
+        compact ? "px-2.5 py-1 text-[11px] font-mono" : "px-3 py-1.5 text-xs font-medium"
+      }`}
+    >
+      <span className="inline-flex items-center gap-0.5 shrink-0" aria-hidden="true">
+        {item.icons.map((src) => (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            width={16}
+            height={16}
+            className={compact ? "w-3.5 h-3.5 object-contain" : "w-4 h-4 object-contain"}
+          />
+        ))}
+      </span>
+      <span>{item.name}</span>
+    </span>
+  );
+}
 
 export default function About() {
   const designSkills = [
@@ -15,24 +51,30 @@ export default function About() {
     "Design System",
   ];
 
-  const designTools = ["Figma", "FigJam", "Canva", "Affinity", "Microsoft Clarity"];
+  const designTools: ToolBadgeItem[] = [
+    { name: "Figma", icons: ["/icons/tools/figma.svg"] },
+    { name: "FigJam", icons: ["/icons/tools/figjam.svg"] },
+    { name: "Canva", icons: ["/icons/tools/canva.svg"] },
+    { name: "Affinity", icons: ["/icons/tools/affinity_v2.svg"] },
+    { name: "Microsoft Clarity", icons: ["/icons/tools/microsoft.svg"] },
+  ];
 
-  const devSkills = [
-    "HTML & CSS",
-    "React",
-    "Vite",
-    "Tailwind CSS",
-    "Next.js",
-    "Laravel",
-    "Vue.js",
-    "Inertia.js",
-    "Express.js",
-    "TypeScript",
-    "Prisma",
-    "MySQL",
-    "Supabase",
-    "Flutter",
-    "Antigravity",
+  const devSkills: ToolBadgeItem[] = [
+    { name: "HTML & CSS", icons: ["/icons/tools/html5.svg", "/icons/tools/css3.svg"] },
+    { name: "React", icons: ["/icons/tools/react.svg"] },
+    { name: "Vite", icons: ["/icons/tools/vite.svg"] },
+    { name: "Tailwind CSS", icons: ["/icons/tools/tailwind.svg"] },
+    { name: "Next.js", icons: ["/icons/tools/nextjs.svg"] },
+    { name: "Laravel", icons: ["/icons/tools/laravel.svg"] },
+    { name: "Vue.js", icons: ["/icons/tools/vuejs.svg"] },
+    { name: "Inertia.js", icons: ["/icons/tools/inertia.svg"] },
+    { name: "Express.js", icons: ["/icons/tools/express.svg"] },
+    { name: "TypeScript", icons: ["/icons/tools/typescript.svg"] },
+    { name: "Prisma", icons: ["/icons/tools/prisma.svg"] },
+    { name: "MySQL", icons: ["/icons/tools/mysql.svg"] },
+    { name: "Supabase", icons: ["/icons/tools/supabase.svg"] },
+    { name: "Flutter", icons: ["/icons/tools/flutter.svg"] },
+    { name: "Antigravity", icons: ["/icons/tools/google_gemini.svg"] },
   ];
 
   return (
@@ -199,12 +241,7 @@ export default function About() {
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {designTools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="px-3 py-1.5 rounded-lg bg-paper-50 border border-rule-200 text-ink-900 text-xs font-medium"
-                      >
-                        {tool}
-                      </span>
+                      <ToolChip key={tool.name} item={tool} />
                     ))}
                   </div>
                 </div>
@@ -232,12 +269,7 @@ export default function About() {
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {devSkills.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md bg-paper-50 border border-rule-200 text-ink-700 font-mono text-[11px]"
-                      >
-                        {tech}
-                      </span>
+                      <ToolChip key={tech.name} item={tech} compact />
                     ))}
                   </div>
                 </div>
