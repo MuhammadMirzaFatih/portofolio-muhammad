@@ -662,6 +662,127 @@ export function DownloadProgressLink({
 }
 
 /**
+ * Editorial Figma selection bounding-box highlight with 4 crisp corner anchor handles.
+ */
+export function FigmaSelectionFrame({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`relative inline-block px-2 py-0.5 mx-0.5 border border-studio-600/75 bg-studio-50/55 hover:bg-studio-50 transition-colors ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute -top-[3px] -left-[3px] w-[5px] h-[5px] bg-white border border-studio-600"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -top-[3px] -right-[3px] w-[5px] h-[5px] bg-white border border-studio-600"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-[3px] -left-[3px] w-[5px] h-[5px] bg-white border border-studio-600"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-[3px] -right-[3px] w-[5px] h-[5px] bg-white border border-studio-600"
+      />
+      {children}
+    </span>
+  );
+}
+
+export interface HighlightSegment {
+  text: string;
+  strong?: boolean;
+}
+
+/**
+ * Word-by-word scroll scrub highlight: turns words from muted ink to solid crisp ink as the user scrolls.
+ */
+export function ScrollHighlightText({
+  segments,
+  className = "",
+}: {
+  segments: HighlightSegment[];
+  className?: string;
+}) {
+  const containerRef = useRef<HTMLParagraphElement>(null);
+  const [progress, setProgress] = useState(1);
+  const reducedMotion = usePrefersReducedMotion();
+
+  const words = React.useMemo(() => {
+    const tokens: { word: string; strong: boolean }[] = [];
+    for (const seg of segments) {
+      const split = seg.text.trim().split(/\s+/);
+      for (const w of split) {
+        if (w) tokens.push({ word: w, strong: !!seg.strong });
+      }
+    }
+    return tokens;
+  }, [segments]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // Scrub from when top enters 88% of viewport down to 36% of viewport
+      const start = vh * 0.88;
+      const end = vh * 0.36;
+      const raw = (start - rect.top) / Math.max(1, start - end);
+      setProgress(Math.max(0.12, Math.min(1, raw)));
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [reducedMotion]);
+
+  const activeCount = reducedMotion ? words.length : Math.ceil(progress * words.length);
+
+  return (
+    <p ref={containerRef} className={className}>
+      {words.map((token, idx) => {
+        const lit = idx < activeCount;
+        return (
+          <span
+            key={`${idx}-${token.word}`}
+            className={`transition-opacity duration-200 ${
+              token.strong ? "font-semibold" : ""
+            } ${lit ? "opacity-100 text-ink-900" : "opacity-30 text-ink-500"}`}
+          >
+            {token.word}
+            {idx < words.length - 1 ? " " : ""}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
+/**
  * Next.js Image wrapper with light paper shimmer skeleton until loaded.
  */
 export function ShimmerImage({

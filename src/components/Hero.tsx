@@ -5,6 +5,7 @@ import { ArrowRight, ArrowDown, Download, Mail } from "lucide-react";
 import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 import {
   DownloadProgressLink,
+  FigmaSelectionFrame,
   MagneticButton,
   TextRollLabel,
 } from "@/components/MotionPrimitives";
@@ -66,7 +67,9 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <p className="text-base sm:text-xl font-semibold text-ink-900 mb-4 leading-snug">
                 Mahasiswa Sistem Informasi{" "}
                 <span className="text-ink-400 font-normal mx-1">·</span>{" "}
-                <span className="text-studio-600">UI/UX Designer</span>{" "}
+                <FigmaSelectionFrame className="text-studio-600 font-bold">
+                  UI/UX Designer
+                </FigmaSelectionFrame>{" "}
                 <span className="text-ink-400 font-normal mx-1">·</span>{" "}
                 <span>Finalis Gayatama 5</span>
               </p>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { GraduationCap, Award, CheckCircle2 } from "lucide-react";
-import { Reveal, ShimmerImage } from "@/components/MotionPrimitives";
+import { Reveal, ScrollHighlightText, ShimmerImage } from "@/components/MotionPrimitives";
 
 export default function About() {
   const designSkills = [
@@ -93,13 +93,21 @@ export default function About() {
               <h3 className="text-xs font-mono uppercase tracking-wider text-studio-600 font-semibold mb-3">
                 Profil Singkat
               </h3>
-              <p className="text-ink-900 text-base sm:text-lg leading-relaxed font-normal mb-4">
-                Mahasiswa Sistem Informasi Universitas Negeri Surabaya dan finalis{" "}
-                <span className="font-semibold">
-                  International UI/UX Competition (Gayatama 5)
-                </span>{" "}
-                yang fokus mencari kesempatan magang UI/UX Design.
-              </p>
+              <ScrollHighlightText
+                className="text-ink-900 text-base sm:text-lg leading-relaxed font-normal mb-4"
+                segments={[
+                  {
+                    text: "Mahasiswa Sistem Informasi Universitas Negeri Surabaya dan finalis",
+                  },
+                  {
+                    text: "International UI/UX Competition (Gayatama 5)",
+                    strong: true,
+                  },
+                  {
+                    text: "yang fokus mencari kesempatan magang UI/UX Design.",
+                  },
+                ]}
+              />
               <p className="text-ink-700 text-sm sm:text-base leading-relaxed">
                 Terbiasa merancang antarmuka web dan mobile multi-peran mulai dari penyusunan kebutuhan fungsional, alur pengguna, wireframe, hingga prototipe interaktif di Figma. Pengalaman di pengembangan front-end dan pemasaran media sosial membantu saya menerjemahkan desain menjadi produk yang realistis untuk dibangun tim engineer.
               </p>
