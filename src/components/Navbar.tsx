@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, X, Download, FileText } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
+import { DownloadProgressLink } from "@/components/MotionPrimitives";
 
 interface NavbarProps {
   onOpenCvModal: () => void;
@@ -181,28 +182,25 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
               <FileText className="w-3.5 h-3.5 text-ink-500" />
               <span>Lihat CV</span>
             </button>
-            <a
+            <DownloadProgressLink
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 btn-squeeze min-h-[38px]"
-              aria-label="Unduh Berkas CV PDF Muhammad Mirza Fatih"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Unduh CV</span>
-            </a>
+              idleLabel="Unduh CV"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 btn-squeeze min-h-[38px]"
+              ariaLabel="Unduh Berkas CV PDF Muhammad Mirza Fatih"
+            />
           </div>
 
           {/* Mobile & Tablet Action Buttons (< lg) */}
           <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
-            <a
+            <DownloadProgressLink
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="px-2.5 sm:px-3 py-2 rounded-lg bg-ink-900 text-white text-xs font-semibold flex items-center gap-1 sm:gap-1.5 btn-squeeze min-h-[40px]"
-              aria-label="Unduh CV PDF"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>CV</span>
-            </a>
+              idleLabel="CV"
+              compact
+              className="px-2.5 sm:px-3 py-2 rounded-lg bg-ink-900 text-white text-xs font-semibold inline-flex items-center justify-center gap-1 sm:gap-1.5 btn-squeeze min-h-[40px]"
+              ariaLabel="Unduh CV PDF"
+            />
             <button
               type="button"
               onClick={toggleMobileMenu}
@@ -257,15 +255,13 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
               <FileText className="w-4 h-4 text-ink-500" />
               <span>Pratinjau CV</span>
             </button>
-            <a
+            <DownloadProgressLink
               href="/CV_Muhammad_Mirza_Fatih.pdf"
               download="CV_Muhammad_Mirza_Fatih.pdf"
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white bg-ink-900 hover:bg-studio-700 btn-squeeze min-h-[44px]"
+              idleLabel="Unduh Berkas CV (.PDF)"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-white bg-ink-900 hover:bg-studio-700 btn-squeeze min-h-[44px]"
               onClick={closeMobileMenu}
-            >
-              <Download className="w-4 h-4" />
-              <span>Unduh Berkas CV (.PDF)</span>
-            </a>
+            />
           </div>
         </div>
       )}

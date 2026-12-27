@@ -3,6 +3,11 @@
 import React from "react";
 import { ArrowRight, ArrowDown, Download, Mail } from "lucide-react";
 import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
+import {
+  DownloadProgressLink,
+  MagneticButton,
+  TextRollLabel,
+} from "@/components/MotionPrimitives";
 
 interface HeroProps {
   onOpenCvModal: () => void;
@@ -79,34 +84,37 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
             {/* Primary Actions */}
             <div className="load-seq" style={{ animationDelay: "210ms" }}>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                <a
-                  href="#proyek"
-                  onClick={handleScrollToProjects}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-ink-900 hover:bg-studio-700 cursor-pointer group btn-squeeze min-h-[46px]"
-                >
-                  <span>Lihat Studi Kasus</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </a>
+                <MagneticButton className="w-full sm:w-auto">
+                  <a
+                    href="#proyek"
+                    onClick={handleScrollToProjects}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-ink-900 hover:bg-studio-700 cursor-pointer group btn-squeeze min-h-[46px]"
+                  >
+                    <TextRollLabel text="Lihat Studi Kasus" />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
+                </MagneticButton>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={onOpenCvModal}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 btn-squeeze min-h-[46px]"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 btn-squeeze min-h-[46px] group"
                     title="Buka Pratinjau CV"
                   >
                     <Download className="w-4 h-4 text-ink-500" />
-                    <span>Unduh CV</span>
+                    <TextRollLabel text="Unduh CV" />
                   </button>
-                  <a
+                  <DownloadProgressLink
                     href="/CV_Muhammad_Mirza_Fatih.pdf"
                     download="CV_Muhammad_Mirza_Fatih.pdf"
-                    className="px-3.5 py-3.5 rounded-xl bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 text-ink-700 hover:text-ink-900 transition-colors btn-squeeze min-h-[46px] flex items-center justify-center"
+                    idleLabel=".PDF"
+                    compact
+                    hideIcon
+                    className="px-3.5 py-3.5 rounded-xl bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 text-ink-700 hover:text-ink-900 transition-colors btn-squeeze min-h-[46px] inline-flex items-center justify-center text-xs font-mono font-semibold"
                     title="Unduh langsung file PDF"
-                    aria-label="Unduh langsung berkas PDF CV Muhammad Mirza Fatih"
-                  >
-                    <span className="text-xs font-mono font-semibold">.PDF</span>
-                  </a>
+                    ariaLabel="Unduh langsung berkas PDF CV Muhammad Mirza Fatih"
+                  />
                 </div>
               </div>
             </div>

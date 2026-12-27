@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image, { ImageProps } from "next/image";
+import { Check, Download } from "lucide-react";
 
 /**
  * Hook that respects the user's OS/browser reduced-motion preference.
@@ -441,6 +442,222 @@ export function GrowBar({
         className={`relative h-full rounded-full transition-[width] duration-[850ms] ${barClassName}`}
       />
     </div>
+  );
+}
+
+/**
+ * Subtle Magnetic wrapper (desktop fine-pointer only, clamped to +-3.5px)
+ * so editorial CTAs feel tactile without gimmicky bounce.
+ */
+export function MagneticButton({
+  children,
+  className = "",
+  maxShift = 3.5,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  maxShift?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    setDragging(true);
+    setOffset({
+      x: Math.max(-maxShift, Math.min(maxShift, relX * maxShift)),
+      y: Math.max(-maxShift, Math.min(maxShift, relY * maxShift)),
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setDragging(false);
+    setOffset({ x: 0, y: 0 });
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transition: dragging
+          ? "transform 110ms ease-out"
+          : "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className={`inline-flex ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Text Roll label: smoothly rolls text vertically when parent `.group` is hovered.
+ */
+export function TextRollLabel({
+  text,
+  className = "",
+}: {
+  text: string;
+  className?: string;
+}) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  if (reducedMotion) {
+    return <span className={className}>{text}</span>;
+  }
+
+  return (
+    <span className={`relative inline-flex overflow-hidden leading-[1.2] align-middle ${className}`}>
+      <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+        {text}
+      </span>
+      <span
+        aria-hidden="true"
+        className="block absolute inset-x-0 top-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+      >
+        {text}
+      </span>
+    </span>
+  );
+}
+
+interface DownloadProgressLinkProps {
+  href: string;
+  download: string;
+  idleLabel: string;
+  progressLabel?: string;
+  doneLabel?: string;
+  compact?: boolean;
+  hideIcon?: boolean;
+  className?: string;
+  title?: string;
+  ariaLabel?: string;
+  onClick?: () => void;
+}
+
+/**
+ * Progress Morph download link: shows a crisp progress sweep -> check success transition on click.
+ */
+export function DownloadProgressLink({
+  href,
+  download,
+  idleLabel,
+  progressLabel = "Mengunduh...",
+  doneLabel = "Terunduh",
+  compact = false,
+  hideIcon = false,
+  className = "",
+  title,
+  ariaLabel,
+  onClick,
+}: DownloadProgressLinkProps) {
+  const [phase, setPhase] = useState<"idle" | "progress" | "done">("idle");
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
+
+  const handleClick = () => {
+    onClick?.();
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+
+    setPhase("progress");
+    const t1 = window.setTimeout(() => setPhase("done"), 520);
+    const t2 = window.setTimeout(() => setPhase("idle"), 2100);
+    timersRef.current.push(t1, t2);
+  };
+
+  return (
+    <a
+      href={href}
+      download={download}
+      onClick={handleClick}
+      title={title}
+      aria-label={ariaLabel}
+      className={`relative overflow-hidden select-none ${className}`}
+    >
+      {/* Subtle Progress Sweep Track */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-0 left-0 bg-emerald-500/20 pointer-events-none transition-[width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          phase === "progress"
+            ? "w-full opacity-100"
+            : phase === "done"
+            ? "w-full opacity-75"
+            : "w-0 opacity-0"
+        }`}
+      />
+      <span
+        aria-hidden="true"
+        className={`absolute bottom-0 left-0 h-[2px] bg-emerald-500 pointer-events-none transition-[width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          phase === "progress"
+            ? "w-full opacity-100"
+            : phase === "done"
+            ? "w-full opacity-100"
+            : "w-0 opacity-0"
+        }`}
+      />
+
+      {/* Morphing Content Layers inside fixed grid stack (zero layout jump) */}
+      <span className="relative z-10 grid place-items-center">
+        {/* Idle state */}
+        <span
+          className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            phase === "idle"
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-0 -translate-y-2 scale-95 pointer-events-none"
+          }`}
+        >
+          {!hideIcon && <Download className="w-3.5 h-3.5 shrink-0" />}
+          <span>{idleLabel}</span>
+        </span>
+
+        {/* Progress state */}
+        <span
+          aria-hidden="true"
+          className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            phase === "progress"
+              ? "opacity-100 translate-y-0 scale-100"
+              : phase === "idle"
+              ? "opacity-0 translate-y-2 scale-95 pointer-events-none"
+              : "opacity-0 -translate-y-2 scale-95 pointer-events-none"
+          }`}
+        >
+          <span className="w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin shrink-0" />
+          {!compact && <span className="text-[11px]">{progressLabel}</span>}
+        </span>
+
+        {/* Done / Success state */}
+        <span
+          aria-live="polite"
+          className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            phase === "done"
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-0 translate-y-2 scale-95 pointer-events-none"
+          }`}
+        >
+          <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+          {!compact && <span>{doneLabel}</span>}
+        </span>
+      </span>
+    </a>
   );
 }
 

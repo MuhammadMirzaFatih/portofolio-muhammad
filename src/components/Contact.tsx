@@ -6,12 +6,11 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  Download,
   MapPin,
   FileText,
 } from "lucide-react";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/Icons";
-import { Reveal } from "@/components/MotionPrimitives";
+import { DownloadProgressLink, Reveal } from "@/components/MotionPrimitives";
 
 interface ContactProps {
   onOpenCvModal: () => void;
@@ -79,21 +78,35 @@ export default function Contact({ onOpenCvModal }: ContactProps) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-medium text-ink-700 bg-paper-50 hover:bg-paper-100 border border-rule-200 transition-colors btn-squeeze min-h-[40px]"
+                  className={`inline-grid place-items-center py-2.5 px-3 rounded-lg text-xs font-medium border transition-all duration-300 btn-squeeze min-h-[40px] ${
+                    copied
+                      ? "bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold"
+                      : "bg-paper-50 hover:bg-paper-100 border-rule-200 text-ink-700"
+                  }`}
                   title="Salin alamat surel"
-                  aria-label="Salin alamat surel ke papan klip"
+                  aria-label={copied ? "Alamat surel berhasil disalin" : "Salin alamat surel ke papan klip"}
                 >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700 font-semibold">Tersalin</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Salin</span>
-                    </>
-                  )}
+                  <span
+                    className={`col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      copied
+                        ? "opacity-0 -translate-y-1.5 scale-90 pointer-events-none"
+                        : "opacity-100 translate-y-0 scale-100"
+                    }`}
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Salin</span>
+                  </span>
+                  <span
+                    aria-live="polite"
+                    className={`col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      copied
+                        ? "opacity-100 translate-y-0 scale-100"
+                        : "opacity-0 translate-y-1.5 scale-90 pointer-events-none"
+                    }`}
+                  >
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Tersalin</span>
+                  </span>
                 </button>
               </div>
             </div>
@@ -181,14 +194,12 @@ export default function Contact({ onOpenCvModal }: ContactProps) {
                 <FileText className="w-3.5 h-3.5 text-ink-500" />
                 <span>Pratinjau CV</span>
               </button>
-              <a
+              <DownloadProgressLink
                 href="/CV_Muhammad_Mirza_Fatih.pdf"
                 download="CV_Muhammad_Mirza_Fatih.pdf"
+                idleLabel="Unduh PDF"
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[40px]"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Unduh PDF</span>
-              </a>
+              />
             </div>
           </div>
         </Reveal>
