@@ -31,7 +31,11 @@ function ToolChip({
             alt=""
             width={16}
             height={16}
-            className={compact ? "w-3.5 h-3.5 object-contain" : "w-4 h-4 object-contain"}
+            className={
+              compact
+                ? "w-3.5 h-3.5 object-contain rounded-[3px]"
+                : "w-4 h-4 object-contain rounded-[3px]"
+            }
           />
         ))}
       </span>
@@ -55,7 +59,7 @@ export default function About() {
     { name: "Figma", icons: ["/icons/tools/figma.svg"] },
     { name: "FigJam", icons: ["/icons/tools/figjam.svg"] },
     { name: "Canva", icons: ["/icons/tools/canva.svg"] },
-    { name: "Affinity", icons: ["/icons/tools/affinity_v2.svg"] },
+    { name: "Affinity", icons: ["/icons/tools/affinity.png"] },
     { name: "Microsoft Clarity", icons: ["/icons/tools/microsoft.svg"] },
   ];
 
@@ -74,7 +78,7 @@ export default function About() {
     { name: "MySQL", icons: ["/icons/tools/mysql.svg"] },
     { name: "Supabase", icons: ["/icons/tools/supabase.svg"] },
     { name: "Flutter", icons: ["/icons/tools/flutter.svg"] },
-    { name: "Antigravity", icons: ["/icons/tools/google_gemini.svg"] },
+    { name: "Antigravity", icons: ["/icons/tools/antigravity.svg"] },
   ];
 
   return (
