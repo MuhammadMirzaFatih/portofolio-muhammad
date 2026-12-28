@@ -63,7 +63,7 @@ export default function Image() {
             >
               M
             </div>
-            <span>UI/UX DESIGN PORTFOLIO</span>
+            <span>UI/UX &amp; FRONT-END PORTFOLIO</span>
           </div>
 
           <div

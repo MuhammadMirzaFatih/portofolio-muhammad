@@ -1,31 +1,34 @@
 # Portofolio Pribadi — Muhammad Mirza Fatih
 
-> **Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5**  
-> Mahasiswa S1 Sistem Informasi Universitas Negeri Surabaya (UNESA) yang mencari magang UI/UX Design, dengan latar belakang pendukung di implementasi front-end dan analitik pemasaran digital.
+> **Mahasiswa Sistem Informasi (Semester 6) · UI/UX & Front-End · Finalis Gayatama 5**  
+> Portofolio Light Editorial / Swiss Studio milik **Muhammad Mirza Fatih** (S1 Sistem Informasi Universitas Negeri Surabaya, Agustus 2024 – Sekarang) yang terbuka untuk peluang magang **UI/UX Design, UX Research, Front-End, dan Product Engineer**.
+
+Live URL: https://portofolio-muhammad.vercel.app/
 
 ---
 
 ## Struktur Halaman
 
-1. **Bilah Menu Tetap (*Sticky Navbar*)**: Beranda, Tentang, Proyek, Pengalaman, Kontak, serta tombol **Lihat CV** dan **Unduh CV** (`CV_Muhammad_Mirza_Fatih.pdf`).
-2. **Beranda (*Hero*)**: Lencana `STILL IN BETA.`, sapaan *"Halo, saya Mirza."*, headline *"Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5"*, tombol *"Lihat Proyek"* dan *"Unduh CV"*, serta tautan LinkedIn, GitHub, Instagram, WhatsApp, dan email.
-3. **Tentang**: Foto profil pada bingkai `profile_mirza.fig`, ringkasan profil, pendidikan S1 Sistem Informasi UNESA (IPK 3,61/4,00), Finalis Gayatama 5 (Oktober 2026), serta daftar keahlian Desain UI/UX, Tools Desain, dan Pengembangan (dibantu AI).
-4. **Proyek & Prototipe (7 Proyek, UI/UX didahulukan)**:
-   - **SkillSwap** (2026) — Desain UI Aplikasi Mobile Ekosistem TimeCoin (Finalis Gayatama 5)
-   - **EduTrack.id** (Mei – Juni 2026) — Portal Web Pendidikan (Magang UI/UX VINIX7)
-   - **Bolaku** (April – Mei 2025) — Desain UI Aplikasi Pemesanan Lapangan (Kelompok 3 SI 2024D)
-   - **PlusFood** (Agustus – Desember 2026) — Marketplace Makanan Surplus (MSIB Batch 5 VINIX7)
-   - **VINIX7 Academy** (Agustus – Desember 2026) — Platform Mini-Course & Penilaian Interaktif (Vercel)
-   - **RecyNect** (November 2026) — Smart Matching Engine Daur Ulang (Logicodix)
-   - **Jenjang** (November – Desember 2026) — Aplikasi Mobile Analisis Kesenjangan Keterampilan (Flutter)
-5. **Pengalaman & Sertifikasi**: Timeline 5 pengalaman (urut terbaru) serta 5 sertifikasi & pencapaian.
-6. **Kontak & Kaki Halaman**: Surel (`fatihmirza50@gmail.com`), WhatsApp (`0823-3245-1097`), LinkedIn (`linkedin.com/in/muhammadmirzafatih`), dan pratinjau/unduh CV.
+1. **Bilah Menu Tetap (*Sticky Navbar*)**: Navigasi *Glass Lens* (Beranda, Tentang, Proyek, Pengalaman, Kontak) serta tombol **Lihat CV** dan **Unduh CV** ([CV_Muhammad_Mirza_Fatih.pdf](public/CV_Muhammad_Mirza_Fatih.pdf) 1 halaman ATS-friendly).
+2. **Beranda (*Hero*)**: Lencana status magang **UI/UX & Front-End**, sapaan *"Halo, saya Muhammad."*, *Figma Selection Frame* pada peran utama, ringkasan profil & validasi metrik, tombol **Lihat Studi Kasus**, **Unduh CV / .PDF**, serta tautan langsung LinkedIn, GitHub, Instagram, WhatsApp, dan email.
+3. **Tentang**: Foto profil dengan bingkai editorial, ringkasan profil interaktif (*scroll-scrub highlight*), pendidikan S1 Sistem Informasi UNESA (Agustus 2024 – Sekarang, Semester 6), serta 3 klaster keahlian lengkap dengan ikon perangkat kerja (**Figma, FigJam, Canva, Affinity, Microsoft Clarity, React, Next.js, Tailwind CSS, TypeScript, Antigravity**, dll.).
+4. **Studi Kasus Unggulan & Proyek Pendukung (7 Proyek + 3 Halaman Studi Kasus `/proyek/[slug]`)**:
+   - **SkillSwap** (2026) — Desain UI Aplikasi Mobile Ekosistem TimeCoin · Finalis Gayatama 5 dari 36 tim (*70 frame / 25+ layar POV Mahasiswa*) → `/proyek/skillswap`
+   - **EduTrack.id** (Mei – Juni 2026) — Portal Web Pendidikan 3 Peran (*Empathy Map, 3 User Persona & 11 Layar High-Fidelity*, Magang UI/UX VINIX7) → `/proyek/edutrack-id`
+   - **PlusFood** (Agustus – Desember 2026) — Marketplace Makanan Surplus Dual-POV (*Task Success Rate 100%, SEQ 6,0/7, Microsoft Clarity & Lighthouse Accessibility 83 → 100*, MSIB Batch 5 VINIX7) → `/proyek/plusfood`
+   - **Bolaku** (April – Mei 2025) — Desain UI Aplikasi Pemesanan Lapangan (*Figma*)
+   - **VINIX7 Academy** (Agustus – Desember 2026) — Platform Mini-Course & Penilaian Interaktif 10 Modul (*React, Vite, Tailwind CSS v4*)
+   - **RecyNect** (November 2026) — Smart Matching Engine Daur Ulang (*Logicodix Web App Competition*)
+   - **Jenjang** (November – Desember 2026) — Aplikasi Mobile Analisis Kesenjangan Keterampilan (*Flutter*)
+5. **Pengalaman & Sertifikasi**: Timeline 5 pengalaman (MSIB Batch 5 VINIX7 Skor Proyek Berdampak 95/100, Social Media Marketing Intern VINIX7, UI/UX Designer Intern VINIX7, Teaching Assistant UNESA, dan ICT Club Teaching Assistant SMAN 3 Sidoarjo) serta 11 sertifikasi resmi berfilter yang dapat ditinjau langsung.
+6. **Kontak & Kaki Halaman**: Surel (`fatihmirza50@gmail.com`), WhatsApp (`0823-3245-1097`), LinkedIn (`linkedin.com/in/muhammadmirzafatih`), jam *real-time* WIB, dan pratinjau/unduh CV.
 
 ---
 
 ## Menjalankan Secara Lokal
 
 ```bash
+npm install
 npm run dev
 ```
 

@@ -32,6 +32,21 @@ export interface ProjectItem {
   githubUrl?: string;
 }
 
+/** Mengembalikan label tombol yang tepat berdasarkan jenis tautan eksternal proyek. */
+export function getExternalActionLabel(
+  url: string,
+  variant: "card" | "caseStudy" = "card"
+): string {
+  const isCaseStudy = variant === "caseStudy";
+  if (url.includes("figma.com/design")) {
+    return isCaseStudy ? "Buka Figma" : "Lihat Figma";
+  }
+  if (url.includes("figma.com")) {
+    return isCaseStudy ? "Buka Prototipe" : "Lihat Prototipe";
+  }
+  return isCaseStudy ? "Buka Live Demo" : "Lihat Live Demo";
+}
+
 export const projectsData: ProjectItem[] = [
   {
     id: "skillswap",
@@ -95,6 +110,8 @@ export const projectsData: ProjectItem[] = [
       { src: "/projects/edutrack/09-admin-daftar-guru.png", label: "Admin · Kelola Data Guru" },
       { src: "/projects/edutrack/10-admin-daftar-kelas.png", label: "Admin · Kelola Data Kelas" },
     ],
+    prototypeUrl:
+      "https://www.figma.com/design/ZWbeQoVHWWYJPb7qqRomFS/LMS--EDUTRACK.ID--FIX?node-id=0-1",
     metrics: [
       { value: 3, label: "Peran Pengguna" },
       { value: 3, label: "User Persona" },

@@ -8,7 +8,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Mirza | UI/UX Designer",
+  title: "Muhammad Mirza Fatih | UI/UX & Front-End",
   description:
     "Portofolio Muhammad Mirza Fatih — Mahasiswa Sistem Informasi UNESA (Semester 6) & Finalis Gayatama 5 yang terbuka untuk magang UI/UX Design, UX Research, Front-End & Product Engineer.",
   keywords: [
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "https://portofolio-muhammad.vercel.app",
-    title: "Mirza | UI/UX Designer",
+    title: "Muhammad Mirza Fatih | UI/UX & Front-End",
     description:
-      "Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5. Studi kasus SkillSwap, EduTrack.id, PlusFood, serta prototipe interaktif di Figma.",
+      "Mahasiswa Sistem Informasi UNESA (Semester 6) | UI/UX & Front-End | Finalis Gayatama 5. Studi kasus SkillSwap, EduTrack.id, PlusFood, serta prototipe interaktif di Figma.",
     siteName: "Portofolio Muhammad Mirza Fatih",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mirza | UI/UX Designer",
+    title: "Muhammad Mirza Fatih | UI/UX & Front-End",
     description:
       "Mahasiswa Sistem Informasi UNESA (Semester 6) | UI/UX & Front-End | Finalis Gayatama 5 — Terbuka untuk magang UI/UX & Front-End.",
   },

@@ -13,7 +13,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { GitHubIcon } from "@/components/Icons";
-import { projectsData, ProjectItem, ProjectScreenshot } from "@/data/projects";
+import { projectsData, ProjectItem, ProjectScreenshot, getExternalActionLabel } from "@/data/projects";
 import {
   CountUpNumber,
   GrowBar,
@@ -353,18 +353,21 @@ export default function Projects() {
                         </MagneticButton>
                       )}
 
-                      {project.prototypeUrl && (
-                        <a
-                          href={project.prototypeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 transition-colors btn-squeeze min-h-[42px]"
-                          aria-label={`Lihat prototipe ${project.title} di tab baru`}
-                        >
-                          <span>Lihat Prototipe</span>
-                          <ExternalLink className="w-3.5 h-3.5 text-ink-500" />
-                        </a>
-                      )}
+                      {project.prototypeUrl && (() => {
+                        const actionLabel = getExternalActionLabel(project.prototypeUrl, "card");
+                        return (
+                          <a
+                            href={project.prototypeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-ink-900 bg-white hover:bg-paper-100 border border-rule-200 hover:border-rule-300 transition-colors btn-squeeze min-h-[42px]"
+                            aria-label={`${actionLabel} ${project.title} di tab baru`}
+                          >
+                            <span>{actionLabel}</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-ink-500" />
+                          </a>
+                        );
+                      })()}
 
                       {project.githubUrl && (
                         <a
@@ -475,18 +478,21 @@ export default function Projects() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
-                        {project.prototypeUrl && (
-                          <a
-                            href={project.prototypeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[38px]"
-                            aria-label={`Lihat prototipe ${project.title} di tab baru`}
-                          >
-                            <span>Lihat Prototipe</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                        {project.prototypeUrl && (() => {
+                          const actionLabel = getExternalActionLabel(project.prototypeUrl, "card");
+                          return (
+                            <a
+                              href={project.prototypeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[38px]"
+                              aria-label={`${actionLabel} ${project.title} di tab baru`}
+                            >
+                              <span>{actionLabel}</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          );
+                        })()}
 
                         {project.githubUrl && (
                           <a

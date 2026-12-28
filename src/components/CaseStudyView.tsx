@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon } from "@/components/Icons";
 import { CaseStudyData, caseStudiesData, CaseStudySlug } from "@/data/caseStudies";
+import { getExternalActionLabel } from "@/data/projects";
 import { GrowBar, Reveal, ShimmerImage } from "@/components/MotionPrimitives";
 
 interface CaseStudyViewProps {
@@ -94,7 +95,7 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze"
               >
-                <span>Buka Prototipe</span>
+                <span>{getExternalActionLabel(study.prototypeUrl, "caseStudy")}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}

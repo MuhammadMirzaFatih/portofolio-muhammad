@@ -127,7 +127,7 @@ export default function Navbar({ onOpenCvModal }: NavbarProps) {
                 Muhammad Mirza Fatih
               </span>
               <span className="text-[10px] font-mono text-ink-500 hidden sm:block">
-                UI/UX Designer
+                UI/UX &amp; Front-End
               </span>
             </div>
           </a>

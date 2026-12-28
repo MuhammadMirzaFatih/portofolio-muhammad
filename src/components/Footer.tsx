@@ -42,7 +42,7 @@ export default function Footer() {
               Muhammad Mirza Fatih
             </span>
             <span className="hidden sm:inline text-rule-300">·</span>
-            <span>© 2026. Portofolio UI/UX Design.</span>
+            <span>© 2026. Portofolio UI/UX &amp; Front-End.</span>
           </div>
 
           <div className="flex items-center gap-3">

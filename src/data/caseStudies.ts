@@ -238,6 +238,8 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
     tools: ["Figma"],
     heroImage: "/projects/edutrack/02-dashboard-siswa.jpg",
     heroFit: "contain",
+    prototypeUrl:
+      "https://www.figma.com/design/ZWbeQoVHWWYJPb7qqRomFS/LMS--EDUTRACK.ID--FIX?node-id=0-1",
     metrics: [
       {
         value: "11 Layar",
