@@ -42,7 +42,7 @@ export default function Contact({ onOpenCvModal }: ContactProps) {
             </div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold self-start sm:self-auto shrink-0">
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              <span>Terbuka untuk Magang UI/UX Design</span>
+              <span>Terbuka untuk Magang UI/UX &amp; Front-End</span>
             </div>
           </div>
         </Reveal>
@@ -69,7 +69,7 @@ export default function Contact({ onOpenCvModal }: ContactProps) {
 
               <div className="flex items-center gap-2 pt-3 border-t border-rule-200">
                 <a
-                  href={`mailto:${email}?subject=Peluang%20Magang%20UI/UX%20Design%20-%20Muhammad%20Mirza%20Fatih`}
+                  href={`mailto:${email}?subject=Peluang%20Magang%20UI/UX%20%26%20Front-End%20-%20Muhammad%20Mirza%20Fatih`}
                   className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold text-white bg-ink-900 hover:bg-studio-700 transition-colors btn-squeeze min-h-[40px]"
                 >
                   <span>Kirim Surel</span>

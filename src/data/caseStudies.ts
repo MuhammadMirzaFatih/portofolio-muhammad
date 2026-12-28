@@ -87,13 +87,30 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
       "Menjaga konsistensi visual dan pengalaman mahasiswa dalam ekosistem micro-volunteering berbasis TimeCoin.",
     contextBadge: "Finalis International UI/UX Competition (Gayatama 5)",
     period: "2026",
-    myRole: "UI Designer — Peran Mahasiswa (Student) di Figma",
-    teamContext: "Proyek tim kompetisi (3 peran ekosistem; poster ekosistem dikerjakan anggota tim).",
+    myRole: "UI Designer — Seluruh Alur Layar POV Mahasiswa di Figma (70 Frame)",
+    teamContext: "Proyek tim kompetisi bersaing dengan 36 tim (poster ekosistem & peran lain dikerjakan anggota tim).",
     tools: ["Figma", "Canva"],
     heroImage: "/projects/skillswap/01-onboarding-portfolio.png",
     heroFit: "contain",
     prototypeUrl:
       "https://www.figma.com/proto/2KWFxbPmWK6vQRAXCBtAqs/SKILLSWAP?node-id=248-2551&t=nCCyW0VvAtfPWZmr-1&scaling=min-zoom&content-scaling=fixed&page-id=112%3A4405&starting-point-node-id=389%3A2039&show-proto-sidebar=1",
+    metrics: [
+      {
+        value: "36 Tim",
+        label: "Peserta Kompetisi",
+        detail: "Lolos sebagai Finalis International UI/UX Competition (Gayatama 5) UNESA.",
+      },
+      {
+        value: "25+ Layar",
+        label: "Alur POV Mahasiswa",
+        detail: "Mencakup onboarding, verifikasi KTM, gig detail, workspace, hingga reward hub.",
+      },
+      {
+        value: "70 Frame",
+        label: "Prototipe Interaktif",
+        detail: "Lengkap dengan variasi state, feedback status TimeCoin, dan navigasi prototipe.",
+      },
+    ],
     overview:
       "SkillSwap adalah rancangan aplikasi mobile ekosistem tiga peran — Mahasiswa, Mitra UMKM, dan Mentor Ahli — yang menggantikan transaksi uang dengan ekonomi TimeCoin untuk micro-volunteering dan barter keahlian, hingga portofolio mahasiswa terbentuk otomatis setelah menyelesaikan tugas.",
     problemTitle: "Tantangan: Menyatukan 3 Peran dalam Satu Alur TimeCoin yang Jelas",
@@ -182,19 +199,20 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
     ],
     gallery: [
       { src: "/projects/skillswap/01-onboarding-portfolio.png", label: "Onboarding Auto-Portfolio" },
-      { src: "/projects/skillswap/02-gig-detail.png", label: "Detail Tugas (Student)" },
-      { src: "/projects/skillswap/03-submit-work.png", label: "Kirim Hasil Kerja" },
-      { src: "/projects/skillswap/04-reward-hub.png", label: "Reward Hub TimeCoin" },
-      { src: "/projects/skillswap/05-session-workspace.png", label: "Ruang Sesi & Review" },
-      { src: "/projects/skillswap/06-task-details.png", label: "Detail Pembuatan Tugas" },
-      { src: "/projects/skillswap/07-payment-sent.png", label: "Transaksi TimeCoin" },
-      { src: "/projects/skillswap/08-poster-ekosistem.jpg", label: "Poster Ekosistem" },
+      { src: "/projects/skillswap/02-dashboard-mahasiswa.png", label: "Home Dashboard Mahasiswa" },
+      { src: "/projects/skillswap/03-gig-detail.png", label: "Detail Tugas (Student)" },
+      { src: "/projects/skillswap/04-project-workspace.png", label: "Project Workspace Mahasiswa" },
+      { src: "/projects/skillswap/05-submit-work.png", label: "Kirim Hasil Kerja" },
+      { src: "/projects/skillswap/06-mission-success.png", label: "Mission Accomplished (+5 TimeCoins)" },
+      { src: "/projects/skillswap/07-my-portfolio.png", label: "My Portfolio & Skill Graph" },
+      { src: "/projects/skillswap/08-reward-hub.png", label: "Reward Hub TimeCoin" },
+      { src: "/projects/skillswap/09-poster-ekosistem.jpg", label: "Poster Ekosistem (Karya Anggota Tim)" },
     ],
     honestScope: {
       whatDone: [
-        "Merancang seluruh alur layar POV Mahasiswa (Student) dan prototipe interaktif di Figma.",
+        "Merancang seluruh alur layar POV Mahasiswa (70 frame / 25+ layar unik) dan prototipe interaktif di Figma.",
         "Menjaga kohesi komponen dan tata bahasa visual terhadap desain POV Mentor & POV UMKM dari anggota tim.",
-        "Mengantarkan tim menjadi Finalis International UI/UX Competition (Gayatama 5) UNESA 2026.",
+        "Mengantarkan tim bersaing di antara 36 tim hingga menjadi Finalis International UI/UX Competition (Gayatama 5) UNESA 2026.",
       ],
       limitations: [
         "Proyek diselesaikan dalam lingkup kompetisi tim tanpa sesi wawancara pengguna atau usability testing formal.",
@@ -215,13 +233,30 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
       "Menyatukan pengelolaan tugas, penilaian guru, dan rapor digital siswa dalam satu portal web tiga peran.",
     contextBadge: "Magang UI/UX Designer Intern · VINIX7",
     period: "Mei – Juni 2026",
-    myRole: "UI Designer, UX Designer, UX Researcher",
-    teamContext: "Proyek magang UI/UX Design (fokus perancangan web portal hingga prototipe high-fidelity).",
+    myRole: "UI/UX Designer (Empathy Map, 3 User Persona & 11 Layar Figma)",
+    teamContext: "Proyek perancangan web portal akademik hingga 11 layar high-fidelity di Figma.",
     tools: ["Figma"],
     heroImage: "/projects/edutrack/02-dashboard-siswa.jpg",
     heroFit: "contain",
+    metrics: [
+      {
+        value: "11 Layar",
+        label: "High-Fidelity Web UI",
+        detail: "Halaman Login serta workspace lengkap Admin, Guru, dan Siswa di Figma.",
+      },
+      {
+        value: "3 Persona",
+        label: "Persona & Empathy Map",
+        detail: "Pemetaan pain points & goals untuk Andi (Siswa), Pak Budi (Guru), dan Siti (Admin).",
+      },
+      {
+        value: "3 Peran",
+        label: "Arsitektur Terintegrasi",
+        detail: "Menyatukan data master, manajemen tugas, penilaian, dan Rapor Digital.",
+      },
+    ],
     overview:
-      "EduTrack.id adalah portal web pendidikan yang dirancang untuk menyederhanakan alur pengelolaan tugas dan penilaian akademik bagi tiga peran utama — Admin, Guru, dan Siswa — dilengkapi fitur Rapor Digital yang transparan.",
+      "EduTrack.id adalah portal web pendidikan yang dirancang untuk menyederhanakan alur pengelolaan tugas dan penilaian akademik bagi tiga peran utama — Admin, Guru, dan Siswa — dilengkapi Empathy Map, 3 User Persona, serta fitur Rapor Digital yang transparan.",
     problemTitle: "Masalah Akademik yang Dihadapi Sekolah & Guru",
     problemPoints: [
       {
@@ -240,9 +275,9 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
           "Siswa dan guru membutuhkan tampilan ringkasan perkembangan nilai per semester yang mudah dibaca tanpa harus mengolah tabel manual.",
       },
     ],
-    processTitle: "Struktur Perancangan UI/UX & Arsitektur 3 Peran",
+    processTitle: "Pemetaan Persona, Arsitektur 3 Peran & 11 Layar Figma",
     processDescription:
-      "Dimulai dari merumuskan kebutuhan fungsional dan ruang lingkup, memetakan user flow antar-peran, menyusun arsitektur informasi dashboard, membuat wireframe, hingga merakit komponen reusable dan prototipe high-fidelity di Figma.",
+      "Dimulai dari menyusun Empathy Map dan 3 User Persona (Andi untuk Siswa, Pak Budi untuk Guru, dan Siti untuk Admin), memetakan arsitektur informasi dashboard, hingga merakit 11 layar high-fidelity dan komponen reusable di Figma.",
     roleArchitecture: [
       {
         role: "Admin Sekolah",
@@ -306,22 +341,23 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
       { src: "/projects/edutrack/05-manajemen-tugas-guru.png", label: "Manajemen Tugas Guru" },
       { src: "/projects/edutrack/06-buat-tugas-guru.png", label: "Buat Tugas Baru (Guru)" },
       { src: "/projects/edutrack/07-detail-tugas-guru.jpg", label: "Detail Tugas & Penilaian" },
-      { src: "/projects/edutrack/08-admin-daftar-siswa.png", label: "Dashboard Admin · Data Siswa" },
-      { src: "/projects/edutrack/09-admin-daftar-guru.png", label: "Dashboard Admin · Data Guru" },
-      { src: "/projects/edutrack/10-admin-daftar-kelas.png", label: "Dashboard Admin · Data Kelas" },
+      { src: "/projects/edutrack/08-dashboard-admin.png", label: "Dashboard Admin" },
+      { src: "/projects/edutrack/08-admin-daftar-siswa.png", label: "Admin · Kelola Data Siswa" },
+      { src: "/projects/edutrack/09-admin-daftar-guru.png", label: "Admin · Kelola Data Guru" },
+      { src: "/projects/edutrack/10-admin-daftar-kelas.png", label: "Admin · Kelola Data Kelas" },
     ],
     honestScope: {
       whatDone: [
-        "Menyusun kebutuhan fungsional, alur pengguna (user flow), dan arsitektur informasi untuk Admin, Guru, serta Siswa.",
-        "Merancang wireframe hingga 10 layar utama high-fidelity dan komponen reusable di Figma untuk menjaga konsistensi sidebar, kartu metrik, dan tabel.",
+        "Menyusun Empathy Map, 3 User Persona (Andi, Pak Budi, Siti), user flow, dan arsitektur informasi untuk Admin, Guru, serta Siswa.",
+        "Merancang 11 layar utama high-fidelity dan komponen reusable di Figma untuk menjaga konsistensi sidebar, kartu metrik, dan tabel.",
       ],
       limitations: [
-        "Ruang lingkup proyek berhenti di tahap prototipe UI/UX (belum mencakup implementasi back-end, database, notifikasi real-time, maupun mobile-responsive build).",
-        "Tidak dilakukan wawancara pengguna atau usability testing formal pada tahap ini.",
+        "Ruang lingkup proyek berhenti di tahap perancangan UI/UX di Figma (belum mencakup implementasi back-end maupun database).",
+        "Validasi awal baru berupa pemetaan Empathy Map & User Persona; belum dilakukan wawancara pengguna langsung atau usability testing pasca-desain.",
       ],
       learnings: [
         "Perbedaan peran (Admin vs Guru vs Siswa) membutuhkan porsi hierarki yang berbeda: Admin butuh tabel padat, Guru butuh aksi cepat menilai, Siswa butuh kejelasan tenggat.",
-        "Menstandarkan komponen kartu metrik dan sidebar di Figma mempercepat perancangan lintas 10 layar.",
+        "Menstandarkan komponen kartu metrik dan sidebar di Figma mempercepat perancangan lintas 11 layar.",
       ],
     },
   },

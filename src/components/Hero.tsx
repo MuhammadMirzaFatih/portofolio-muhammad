@@ -44,7 +44,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
             </span>
-            <span>Terbuka untuk Magang UI/UX Design</span>
+            <span>Terbuka untuk Magang UI/UX &amp; Front-End</span>
           </div>
           <span className="text-xs font-mono text-ink-500 hidden sm:inline">
             Sidoarjo / Surabaya, Indonesia
@@ -79,8 +79,11 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
                 <span className="text-ink-900 font-semibold">
                   antarmuka web dan mobile multi-peran
                 </span>
-                , alur pengguna, wireframe, dan prototipe interaktif di Figma, dengan
-                dukungan implementasi front-end serta analitik pemasaran digital.
+                , Empathy Map hingga prototipe interaktif Figma dengan validasi usability{" "}
+                <span className="text-ink-900 font-semibold">
+                  Task Success Rate 100%
+                </span>
+                , serta implementasi front-end modern berbasis React dan Next.js.
               </p>
             </div>
 
@@ -136,13 +139,13 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
                   <div className="flex items-start justify-between gap-4">
                     <dt className="text-ink-500 shrink-0">Pendidikan</dt>
                     <dd className="text-right font-semibold text-ink-900">
-                      S1 Sistem Informasi UNESA
+                      S1 Sistem Informasi UNESA (Sem 6)
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 pt-3 border-t border-rule-200/70">
                     <dt className="text-ink-500 shrink-0">Prestasi</dt>
                     <dd className="text-right font-semibold text-ink-900">
-                      Finalis Gayatama 5 (2026)
+                      Finalis Gayatama 5 · Skor 95/100
                     </dd>
                   </div>
                   <div className="flex items-start justify-between gap-4 pt-3 border-t border-rule-200/70">
@@ -199,7 +202,7 @@ export default function Hero({ onOpenCvModal }: HeroProps) {
                       <WhatsAppIcon className="w-4 h-4" />
                     </a>
                     <a
-                      href={`mailto:${emailAddress}?subject=Peluang%20Magang%20UI/UX%20Design%20-%20Muhammad%20Mirza%20Fatih`}
+                      href={`mailto:${emailAddress}?subject=Peluang%20Magang%20UI/UX%20%26%20Front-End%20-%20Muhammad%20Mirza%20Fatih`}
                       className="p-2.5 rounded-lg bg-paper-50 hover:bg-studio-50 border border-rule-200 hover:border-studio-200 text-ink-700 hover:text-studio-600 transition-colors btn-squeeze min-h-[42px] min-w-[42px] flex items-center justify-center"
                       aria-label={`Kirim email ke ${emailAddress}`}
                       title={`Email: ${emailAddress}`}

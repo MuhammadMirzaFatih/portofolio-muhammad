@@ -42,13 +42,13 @@ function ToolChip({
 
 export default function About() {
   const designSkills = [
-    "UI/UX Design",
-    "UX Research",
-    "Wireframing",
-    "Prototyping",
-    "User Flow",
+    "UI/UX Design & Prototyping",
+    "Empathy Map & User Persona",
+    "Think-Aloud Usability Testing",
+    "Single Ease Question (SEQ)",
+    "Wireframing & User Flow",
     "Information Architecture",
-    "Design System",
+    "Design System & Audit Aksesibilitas",
   ];
 
   const designTools: ToolBadgeItem[] = [
@@ -146,7 +146,7 @@ export default function About() {
                     strong: true,
                   },
                   {
-                    text: "yang fokus mencari kesempatan magang UI/UX Design.",
+                    text: "yang terbuka untuk magang UI/UX Design, UX Research, maupun Front-End / Product Engineer.",
                   },
                 ]}
               />
@@ -168,8 +168,11 @@ export default function About() {
                   <h4 className="text-lg font-bold text-ink-900">
                     Universitas Negeri Surabaya (UNESA)
                   </h4>
-                  <p className="text-studio-600 font-semibold text-sm mb-3">
+                  <p className="text-studio-600 font-semibold text-sm mb-1">
                     Sarjana (S1) Sistem Informasi
+                  </p>
+                  <p className="text-xs font-mono text-ink-500 mb-3">
+                    Agustus 2024 – Sekarang (Semester 6)
                   </p>
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-paper-50 border border-rule-200 text-ink-700 text-xs">
                     <Award className="w-3.5 h-3.5 text-studio-600 shrink-0" />

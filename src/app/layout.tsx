@@ -10,15 +10,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Mirza | UI/UX Designer",
   description:
-    "Portofolio Muhammad Mirza Fatih — Mahasiswa Sistem Informasi Universitas Negeri Surabaya (UNESA) & Finalis Gayatama 5 yang mencari magang UI/UX Design.",
+    "Portofolio Muhammad Mirza Fatih — Mahasiswa Sistem Informasi UNESA (Semester 6) & Finalis Gayatama 5 yang terbuka untuk magang UI/UX Design, UX Research, Front-End & Product Engineer.",
   keywords: [
     "Muhammad Mirza Fatih",
     "Mirza Fatih",
     "UI/UX Designer",
+    "Front-End Developer",
     "Sistem Informasi UNESA",
     "Finalis Gayatama 5",
     "Portofolio UI/UX",
-    "Magang UI/UX Design",
+    "Magang UI/UX & Front-End",
     "Studi Kasus UI/UX",
     "Figma",
     "Sidoarjo",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mirza | UI/UX Designer",
     description:
-      "Mahasiswa Sistem Informasi UNESA | UI/UX Designer | Finalis Gayatama 5 — Terbuka untuk magang UI/UX Design.",
+      "Mahasiswa Sistem Informasi UNESA (Semester 6) | UI/UX & Front-End | Finalis Gayatama 5 — Terbuka untuk magang UI/UX & Front-End.",
   },
   robots: {
     index: true,

@@ -107,7 +107,7 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               Muhammad Mirza Fatih
             </h1>
             <p className="text-studio-600 font-semibold text-sm sm:text-base mb-4">
-              Mahasiswa Sistem Informasi | UI/UX Designer | Finalis Gayatama 5
+              Mahasiswa Sistem Informasi (Semester 6) | UI/UX Design &amp; Front-End | Finalis Gayatama 5
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-500">
               <span className="flex items-center gap-1">
@@ -152,7 +152,7 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               Ringkasan
             </h3>
             <p className="text-ink-700 leading-relaxed text-xs sm:text-sm">
-              Mahasiswa Sistem Informasi Universitas Negeri Surabaya dan finalis International UI/UX Competition (Gayatama 5) yang mencari magang UI/UX Design. Berpengalaman merancang antarmuka web dan mobile multi-peran, alur pengguna, wireframe, dan prototipe interaktif di Figma, dengan latar belakang pendukung di implementasi front-end dan analitik pemasaran digital. Terbiasa bekerja dalam tim dan memiliki dasar analisis sistem yang kuat.
+              Mahasiswa S1 Sistem Informasi Universitas Negeri Surabaya (Semester 6) dan finalis International UI/UX Competition (Gayatama 5) yang terbuka untuk magang UI/UX Design, UX Research, Front-End, maupun Product Engineer. Terbukti merancang antarmuka multi-peran dan prototipe Figma dengan validasi Task Success Rate 100% (SEQ 6,0/7) lewat Microsoft Clarity, meningkatkan aksesibilitas Lighthouse 83 → 100, serta mengimplementasikan front-end modern berbasis React, Next.js, dan Tailwind CSS.
             </p>
           </div>
 
@@ -162,13 +162,18 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Pendidikan</span>
             </h3>
-            <div className="p-4 rounded-xl bg-paper-50 border border-rule-200">
-              <h4 className="font-bold text-ink-900 text-sm mb-0.5">
-                Universitas Negeri Surabaya (UNESA)
-              </h4>
-              <p className="text-studio-600 text-xs font-semibold">
-                Sarjana (S1) Sistem Informasi
-              </p>
+            <div className="p-4 rounded-xl bg-paper-50 border border-rule-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div>
+                <h4 className="font-bold text-ink-900 text-sm mb-0.5">
+                  Universitas Negeri Surabaya (UNESA)
+                </h4>
+                <p className="text-studio-600 text-xs font-semibold">
+                  Sarjana (S1) Sistem Informasi
+                </p>
+              </div>
+              <span className="text-xs font-mono text-ink-500 shrink-0">
+                Agustus 2024 – Sekarang (Semester 6)
+              </span>
             </div>
           </div>
 
@@ -226,6 +231,11 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               {[
                 "UI/UX Design",
                 "UX Research",
+                "Empathy Map",
+                "User Persona",
+                "Think-Aloud Testing",
+                "Single Ease Question (SEQ)",
+                "Lighthouse Audit",
                 "Wireframing",
                 "Prototyping",
                 "User Flow",

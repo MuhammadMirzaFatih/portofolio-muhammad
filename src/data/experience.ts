@@ -45,13 +45,13 @@ export const experiencesData: ExperienceItem[] = [
     description:
       "Mengembangkan proyek utama dan proyek akhir berbasis tim dan front-end untuk kebutuhan marketplace makanan surplus serta platform pembelajaran interaktif.",
     highlights: [
-      "Proyek utama, PlusFood (marketplace makanan surplus untuk mahasiswa dan UMKM kuliner sekitar kampus): merancang sekitar 50% layar final di Figma, menjalankan UX Research & Usability Testing (Think-Aloud + Microsoft Clarity pada 3 penguji dengan Task Success Rate 100% & SEQ 6,0/7), berkontribusi di back-end Laravel/Vue.js dibantu Antigravity, serta pengujian QA.",
-      "Proyek akhir, VINIX7 Academy (platform mini-course & penilaian interaktif 10 modul): berperan sebagai Frontend Specialist menyusun design system, slicing UI di React, Vite, dan Tailwind CSS v4 dibantu Antigravity, serta meninjau dan menguji alur fungsional."
+      "Proyek utama, PlusFood (marketplace makanan surplus Dual-POV): merancang ~50% layar final di Figma, memetakan temuan wawancara 3 narasumber lapangan, memimpin Usability Testing (Think-Aloud + Microsoft Clarity pada 3 penguji dengan Task Success Rate 100% & SEQ 6,0/7), mengeliminasi 3 dead clicks, memangkas tinggi scroll mobile >60%, serta menaikkan Chrome Lighthouse Accessibility (83 → 100) & SEO (92 → 100).",
+      "Proyek akhir, VINIX7 Academy (LMS interaktif 10 modul): berperan sebagai Frontend Specialist menyusun design system, membangun antarmuka 10 modul dengan progressive gating (KKM 80), rotasi soal PG/essay & umpan balik skor otomatis di React, Vite, dan Tailwind CSS v4, serta menguji seluruh alur fungsional."
     ],
     metrics: [
       { value: 100, suffix: "%", label: "Task Success PlusFood" },
       { value: 6.0, decimals: 1, suffix: " / 7", label: "Skor SEQ PlusFood" },
-      { value: 10, label: "Modul VINIX7 Academy" },
+      { value: 95, suffix: " / 100", label: "Skor Proyek Berdampak" },
     ],
     skills: ["Figma", "UX Research", "Microsoft Clarity", "React", "Tailwind CSS", "Antigravity"],
     accentColor: "cyan",
@@ -86,12 +86,16 @@ export const experiencesData: ExperienceItem[] = [
     period: "Mei 2026 – Juni 2026",
     location: "Indonesia",
     description:
-      "Merancang dan membuat prototipe portal web pendidikan EduTrack.id untuk tiga peran pengguna (Admin, Guru, Siswa) guna menyederhanakan alur penilaian dan tugas.",
+      "Merancang portal web pendidikan EduTrack.id untuk tiga peran pengguna (Admin, Guru, Siswa) guna menyederhanakan alur tugas, penilaian, dan Rapor Digital.",
     highlights: [
-      "Berperan sebagai UI Designer, UX Designer, dan UX Researcher dalam menyusun kebutuhan fungsional, alur pengguna, arsitektur informasi dashboard, dan wireframe untuk pembuatan tugas serta pelaporan nilai.",
-      "Membuat prototipe interaktif high-fidelity dan pustaka komponen yang dapat dipakai ulang di Figma agar tampilan konsisten di semua layar."
+      "Menyusun Empathy Map, 3 User Persona (Admin, Guru, Siswa), arsitektur informasi dashboard, dan alur pengguna untuk pengelolaan tugas serta pelaporan nilai.",
+      "Merancang 11 layar utama high-fidelity dan pustaka komponen yang dapat dipakai ulang di Figma agar tampilan konsisten di semua peran."
     ],
-    skills: ["UI/UX Design", "Wireframing", "Information Architecture", "Prototyping", "Figma"],
+    metrics: [
+      { value: 3, label: "Peran & User Persona" },
+      { value: 11, label: "Layar High-Fidelity" },
+    ],
+    skills: ["UI/UX Design", "Empathy Map", "User Persona", "Information Architecture", "Figma"],
     accentColor: "cyan",
   },
   {
@@ -104,7 +108,7 @@ export const experiencesData: ExperienceItem[] = [
     description:
       "Mendampingi pelaksanaan perkuliahan mata kuliah Information Systems Security pada program studi Sistem Informasi.",
     highlights: [
-      "Membantu dosen dalam 16 sesi perkuliahan untuk 35 mahasiswa."
+      "Mendukung dosen pada 16 sesi perkuliahan untuk 35 mahasiswa melalui penyusunan slide presentasi materi ajar, rekapitulasi pengumpulan tugas, serta pengorganisasian kelompok tugas kelas."
     ],
     metrics: [
       { value: 16, label: "Sesi Perkuliahan" },

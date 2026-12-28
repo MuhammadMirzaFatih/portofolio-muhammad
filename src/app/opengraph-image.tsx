@@ -88,7 +88,7 @@ export default function Image() {
                 backgroundColor: "#059669",
               }}
             />
-            <span>Terbuka untuk Magang UI/UX Design</span>
+            <span>Terbuka untuk Magang UI/UX &amp; Front-End</span>
           </div>
         </div>
 
