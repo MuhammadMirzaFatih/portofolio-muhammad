@@ -46,7 +46,7 @@ export const experiencesData: ExperienceItem[] = [
       "Mengembangkan proyek utama dan proyek akhir berbasis tim dan front-end untuk kebutuhan marketplace makanan surplus serta platform pembelajaran interaktif.",
     highlights: [
       "Proyek utama, PlusFood (marketplace makanan surplus Dual-POV): merancang ~50% layar final di Figma, memetakan temuan wawancara 3 narasumber lapangan, memimpin Usability Testing (Think-Aloud + Microsoft Clarity pada 3 penguji dengan Task Success Rate 100% & SEQ 6,0/7), mengeliminasi 3 dead clicks, memangkas tinggi scroll mobile >60%, serta menaikkan Chrome Lighthouse Accessibility (83 → 100) & SEO (92 → 100).",
-      "Proyek akhir, VINIX7 Academy (LMS interaktif 10 modul): berperan sebagai Frontend Specialist menyusun design system, membangun antarmuka 10 modul dengan progressive gating (KKM 80), rotasi soal PG/essay & umpan balik skor otomatis di React, Vite, dan Tailwind CSS v4, serta menguji seluruh alur fungsional."
+      "Proyek akhir, VINIX7 Academy (LMS interaktif 10 modul · 450 bank soal): berperan sebagai Frontend Specialist menyusun design system code-first di React, Vite, dan Tailwind CSS v4, mengimplementasikan progressive gating (KKM 80), rotasi soal PG/essay & umpan balik skor otomatis hingga lulus 6/6 QA internal dan Google Lighthouse Performance 100 (Desktop) / 97 (Mobile) · Accessibility 91."
     ],
     metrics: [
       { value: 100, suffix: "%", label: "Task Success PlusFood" },

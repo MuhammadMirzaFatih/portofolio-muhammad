@@ -221,11 +221,11 @@ export const projectsData: ProjectItem[] = [
     category: "Smart Matching Engine Daur Ulang · Lomba Web App Logicodix",
     featured: false,
     filterGroups: ["dev"],
-    role: "Tech Lead & Full-Stack Developer (Matching Engine & Modul Mitra Pengelola)",
+    role: "Core Logic & Full-Stack Developer (Matching Engine & Modul Pengelola)",
     period: "November 2026",
     tools: ["Express.js", "TypeScript", "Next.js", "Prisma ORM", "MySQL", "Antigravity"],
     summary:
-      "Aplikasi web Smart Matching Engine untuk lomba web app Logicodix yang menghubungkan masyarakat dengan mitra pengelola sampah daur ulang. Saya berperan sebagai Tech Lead dan Full-Stack Developer pada matching engine dan modul mitra pengelola dengan dukungan Antigravity.",
+      "Aplikasi web Smart Matching Engine untuk lomba web app Logicodix yang menghubungkan masyarakat dengan mitra pengelola sampah daur ulang. Saya mengimplementasikan 4 sub-algoritma inti matching engine beserta sistem penilaian rute, serta mengintegrasikan CRUD material harga beli dan profil dinamis mitra pengelola (Next.js, Express.js, TypeScript, Prisma ORM, MySQL) dengan dukungan Antigravity.",
     coverImage: "/projects/recynect/01-beranda.jpg",
     gallery: [
       { src: "/projects/recynect/01-beranda.jpg", label: "Beranda RecyNect" },
