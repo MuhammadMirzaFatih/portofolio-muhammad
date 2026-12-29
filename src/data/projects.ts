@@ -18,7 +18,7 @@ export interface ProjectItem {
   title: string;
   category: string;
   featured: boolean;
-  caseStudySlug?: "skillswap" | "edutrack-id" | "plusfood";
+  caseStudySlug?: "skillswap" | "edutrack-id" | "plusfood" | "vinix7-academy";
   filterGroups: ("uiux" | "dev")[];
   role: string;
   period: string;
@@ -160,8 +160,38 @@ export const projectsData: ProjectItem[] = [
     githubUrl: "https://github.com/arya27Q/PlusFood-app",
   },
   {
-    id: "bolaku",
+    id: "vinix7-academy",
     indexLabel: "04",
+    title: "VINIX7 Academy",
+    category: "Platform LMS & Penilaian · Proyek Akhir MSIB VINIX7",
+    featured: true,
+    caseStudySlug: "vinix7-academy",
+    filterGroups: ["uiux", "dev"],
+    role: "Frontend Specialist (Code-First Design System, Slicing UI & Integrasi API)",
+    period: "November 2026",
+    tools: ["React", "Vite", "Tailwind CSS", "Node.js", "Supabase", "Antigravity", "Vercel"],
+    summary:
+      "Platform mini-course dan penilaian interaktif 10 modul (450 bank soal) dengan progressive gating (KKM 80), rotasi paket soal PG & essay, cooldown 60 detik, serta analisis topik lemah. Saya menyusun design system langsung secara code-first dan slicing UI di React, Vite, & Tailwind CSS v4 hingga lolos Lighthouse Performance 100/97.",
+    coverImage: "/projects/vinix-academy/01-beranda.jpg",
+    gallery: [
+      { src: "/projects/vinix-academy/01-beranda.jpg", label: "Beranda Dashboard" },
+      { src: "/projects/vinix-academy/02-katalog-modul.jpg", label: "Katalog 10 Modul Progressive Gating" },
+      { src: "/projects/vinix-academy/03-halaman-materi.jpg", label: "Halaman Materi & Slide Modul" },
+      { src: "/projects/vinix-academy/04-ujian-modul.jpg", label: "Evaluasi Akhir Modul" },
+      { src: "/projects/vinix-academy/05-umpan-balik-skor.jpg", label: "Umpan Balik Skor & Cooldown" },
+      { src: "/projects/vinix-academy/06-analisis-pembahasan.jpg", label: "Analisis Topik Lemah & Pembahasan" },
+      { src: "/projects/vinix-academy/07-tampilan-ponsel.jpg", label: "Tampilan Responsif Ponsel", fit: "contain" },
+    ],
+    metrics: [
+      { value: 10, label: "Modul · KKM 80" },
+      { value: 450, label: "Bank Soal" },
+      { value: 97, suffix: " / 100", label: "Lighthouse Mobile" },
+    ],
+    prototypeUrl: "https://vinix-academy.vercel.app/",
+  },
+  {
+    id: "bolaku",
+    indexLabel: "05",
     title: "Bolaku",
     category: "Desain UI Aplikasi Pemesanan Lapangan",
     featured: false,
@@ -183,30 +213,6 @@ export const projectsData: ProjectItem[] = [
     ],
     prototypeUrl:
       "https://www.figma.com/proto/wpM2O4gSN8pDB8kDSFQrrr/Bolaku-Prototype?node-id=7-6467&p=f&t=U8KYcfXPs9oLXpW8-1&scaling=scale-down&content-scaling=fixed&page-id=2%3A6&starting-point-node-id=7%3A6439&show-proto-sidebar=1",
-  },
-  {
-    id: "vinix7-academy",
-    indexLabel: "05",
-    title: "VINIX7 Academy",
-    category: "Platform Mini-Course & Penilaian · Proyek Akhir Studi Independen",
-    featured: false,
-    filterGroups: ["dev"],
-    role: "Frontend Specialist (Design System, Slicing UI & Integrasi API)",
-    period: "Agustus – Desember 2026",
-    tools: ["React", "Vite", "Tailwind CSS", "Antigravity", "Vercel"],
-    summary:
-      "Platform mini-course dan penilaian interaktif 10 modul dengan progressive gating (KKM 80), rotasi paket soal PG & essay, serta umpan balik skor otomatis. Saya menyusun design system dan slicing UI di React, Vite, dan Tailwind CSS v4 dibantu Antigravity. Sudah di-hosting di Vercel.",
-    coverImage: "/projects/vinix-academy/01-beranda.jpg",
-    gallery: [
-      { src: "/projects/vinix-academy/01-beranda.jpg", label: "Beranda Dashboard" },
-      { src: "/projects/vinix-academy/02-katalog-modul.jpg", label: "Katalog 10 Modul Progressive Gating" },
-      { src: "/projects/vinix-academy/03-halaman-materi.jpg", label: "Halaman Materi & Slide Modul" },
-      { src: "/projects/vinix-academy/04-ujian-modul.jpg", label: "Evaluasi Akhir Modul" },
-      { src: "/projects/vinix-academy/05-umpan-balik-skor.jpg", label: "Umpan Balik Skor & Cooldown" },
-      { src: "/projects/vinix-academy/06-analisis-pembahasan.jpg", label: "Analisis Topik Lemah & Pembahasan" },
-      { src: "/projects/vinix-academy/07-tampilan-ponsel.jpg", label: "Tampilan Responsif Ponsel", fit: "contain" },
-    ],
-    prototypeUrl: "https://vinix-academy.vercel.app/",
   },
   {
     id: "recynect",

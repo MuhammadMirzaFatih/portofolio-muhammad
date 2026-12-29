@@ -236,7 +236,7 @@ export default function Projects() {
               </h2>
             </div>
             <p className="text-sm text-ink-700 max-w-md">
-              Tiga karya UI/UX inti dilengkapi halaman studi kasus terstruktur mengenai masalah, keputusan desain, alur peran, dan hasil evaluasi.
+              Empat karya inti UI/UX &amp; Front-End dilengkapi halaman studi kasus terstruktur mengenai masalah, keputusan desain, arsitektur sistem, dan hasil evaluasi.
             </p>
           </div>
         </Reveal>
@@ -289,7 +289,7 @@ export default function Projects() {
                         <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-paper-50 border border-rule-200 mb-5">
                           {project.metrics.map((metric, mIdx) => {
                             const barPercent =
-                              metric.suffix === "%"
+                              metric.suffix === "%" || metric.suffix?.includes("/ 100")
                                 ? metric.value
                                 : metric.suffix?.includes("/ 7")
                                 ? (metric.value / 7) * 100

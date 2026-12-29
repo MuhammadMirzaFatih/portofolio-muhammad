@@ -7,7 +7,12 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const validSlugs: CaseStudySlug[] = ["skillswap", "edutrack-id", "plusfood"];
+const validSlugs: CaseStudySlug[] = [
+  "skillswap",
+  "edutrack-id",
+  "plusfood",
+  "vinix7-academy",
+];
 
 export function generateStaticParams() {
   return validSlugs.map((slug) => ({ slug }));
@@ -19,12 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!study) {
     return {
-      title: "Studi Kasus Tidak Ditemukan | Mirza",
+      title: "Studi Kasus Tidak Ditemukan | Muhammad Mirza Fatih",
     };
   }
 
   return {
-    title: `Studi Kasus ${study.title} | Mirza | UI/UX Designer`,
+    title: `Studi Kasus ${study.title} | Muhammad Mirza Fatih`,
     description: study.subtitle,
   };
 }

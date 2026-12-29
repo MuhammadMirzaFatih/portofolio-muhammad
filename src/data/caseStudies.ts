@@ -1,11 +1,12 @@
 import { ProjectScreenshot } from "./projects";
 
-export type CaseStudySlug = "skillswap" | "edutrack-id" | "plusfood";
+export type CaseStudySlug = "skillswap" | "edutrack-id" | "plusfood" | "vinix7-academy";
 
 export interface CaseStudyMetric {
   value: string;
   label: string;
   detail: string;
+  barPercent?: number;
 }
 
 export interface CaseStudyRoleBlock {
@@ -541,6 +542,166 @@ export const caseStudiesData: Record<CaseStudySlug, CaseStudyData> = {
       learnings: [
         "Session recording & heatmap Microsoft Clarity langsung membongkar masalah nyata (dead clicks pada gambar kartu) yang sering luput saat desainer mengetes desainnya sendiri.",
         "Alur tanpa splash screen di mobile terbukti memangkas hambatan pengguna sebelum mereka berniat membeli.",
+      ],
+    },
+  },
+
+  "vinix7-academy": {
+    slug: "vinix7-academy",
+    indexNumber: "04",
+    title: "VINIX7 Academy",
+    subtitle:
+      "Membangun Design System code-first dan antarmuka LMS 10 modul dengan progressive gating KKM 80 hingga lolos Lighthouse Performance 100/97.",
+    contextBadge: "Proyek Akhir Studi Independen MSIB Mandiri · Kelompok 4 VINIX7",
+    period: "November 2026",
+    myRole: "Frontend Specialist (Code-First Design System, Slicing UI & Integrasi API)",
+    teamContext:
+      "Proyek akhir 4 spesialis: Frontend (saya), Backend (Kevin N.H.), Database & DevOps (Aurora P.R.P.), dan QA & Technical Writer (Natasya C.A.).",
+    tools: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "React Context API",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "Antigravity",
+      "Vercel",
+    ],
+    heroImage: "/projects/vinix-academy/01-beranda.jpg",
+    heroFit: "cover",
+    prototypeUrl: "https://vinix-academy.vercel.app/",
+    metrics: [
+      {
+        value: "10 Modul",
+        label: "450 Bank Soal Otomatis",
+        detail: "30 PG + 15 Essay studi kasus per modul; wajib lulus KKM 80 untuk membuka modul berikutnya.",
+        barPercent: 100,
+      },
+      {
+        value: "100 / 97",
+        label: "Lighthouse Performance",
+        detail: "Skor Google Lighthouse 100 di Desktop & 97 di Mobile dengan Core Web Vitals LCP & CLS zona hijau.",
+        barPercent: 97,
+      },
+      {
+        value: "6 / 6 Lulus",
+        label: "Skenario Uji QA Internal",
+        detail: "Seluruh test case TC-01 s.d. TC-06 lulus pada alur gating, cooldown 60 detik, & keamanan payload API.",
+        barPercent: 100,
+      },
+    ],
+    overview:
+      "VINIX7 Interactive Mini-Course & Assessment Platform dibangun untuk mengatasi rendahnya ketuntasan belajar mandiri (median MOOC hanya 12,6% menurut Jordan, 2015). Saya menyusun design system langsung secara code-first dan mengimplementasikan seluruh antarmuka responsif di React, Vite, dan Tailwind CSS v4 dengan bantuan Antigravity.",
+    problemTitle: "Celah Pembelajaran Satu Arah & Persona \"Si Penonton Tutorial\"",
+    problemPoints: [
+      {
+        heading: "Materi Terpisah & Checklist Manual",
+        description:
+          "Sistem pembelajaran daring yang hanya menyajikan rekaman sesi, slide PPT, dan checklist manual membuat peserta bisa menandai modul selesai tanpa validasi pemahaman nyata.",
+      },
+      {
+        heading: "Rasa Sudah Paham (Illusion of Competence)",
+        description:
+          "Persona 'Si Penonton Tutorial' (mahasiswa pemula UI/UX & Web Dev) kerap menonton tutorial di malam hari dengan koneksi bervariasi namun bingung urutan kurikulum dan jarang diuji.",
+      },
+      {
+        heading: "Kebutuhan Evaluasi Terukur & Anti-Curang",
+        description:
+          "Diperlukan mekanisme progressive gating (KKM 80), rotasi paket soal (Set A/B/C), jeda cooldown 60 detik, dan penyimpanan kunci jawaban sepenuhnya di sisi server.",
+      },
+    ],
+    designRationale: {
+      title: "Pendekatan Code-First Design System: Langsung dari Token Tailwind v4 ke SPA",
+      summary:
+        "Berbeda dari SkillSwap dan EduTrack.id yang dimulai di Figma, proyek sprint 2 minggu ini dikerjakan langsung secara code-first di React + Tailwind CSS v4 (dibantu Antigravity) agar integrasi REST API dan pengiriman fitur ke tim Back-End berjalan paralel sejak hari pertama.",
+      points: [
+        "Menstandarkan token visual (warna semantik status terkunci/terbuka/lulus, tipografi, jarak, dan radius kartu) di Tailwind CSS v4 agar konsisten dari lebar mobile 360 px hingga desktop.",
+        "Merancang komponen reusable khusus ujian: panel navigasi 15 nomor soal, indikator jawaban sementara, hitung mundur cooldown 60 detik, serta diagnosa topik lemah pasca-ujian.",
+        "Menyediakan panel Evaluator Controls ('Buka Semua Gembok' & 'Reset Ulang Progres') yang terhubung ke database Supabase untuk memudahkan demo mentor dan penguji.",
+      ],
+    },
+    processTitle: "Kolaborasi 4 Spesialis & Arsitektur LMS Full-Stack",
+    processDescription:
+      "Pengerjaan dimulai dari perumusan PRD dan kontrak REST API bersama tim, dilanjutkan pengembangan paralel antara Front-End SPA (React Context API), Back-End Express.js, dan database PostgreSQL Supabase (9 tabel + RLS).",
+    roleArchitecture: [
+      {
+        role: "Frontend Specialist (Peran Saya)",
+        focus: "Code-first design system, slicing responsif, state management, & integrasi API.",
+        capabilities: [
+          "Token visual & komponen reusable React + Tailwind CSS v4 (360 px – desktop)",
+          "Manajemen AuthContext, ProgressContext, & UX state (Idle, Loading, Empty, Error)",
+          "Ruang ujian interaktif, diagnosa topik lemah, halaman /history, & Evaluator Controls",
+        ],
+      },
+      {
+        role: "Backend & Database / DevOps (Tim)",
+        focus: "Mesin penilaian berbobot, gating server-side, skema PostgreSQL, & CI/CD.",
+        capabilities: [
+          "Scoring Engine berbobot (60% PG + 40% Essay keyword matching) & rotasi Set A/B/C",
+          "Skema 9 tabel PostgreSQL Supabase, RLS, serta seeding 10 modul & 450 bank soal",
+          "Docker Compose & GitHub Actions (node --check dan npm run build otomatis)",
+        ],
+      },
+    ],
+    flowSteps: [
+      {
+        step: "01",
+        title: "Katalog 10 Modul dengan Progressive Gating",
+        detail:
+          "Peserta baru langsung mendapat akses Modul 1, sementara Modul 2–10 terkunci hingga nilai ujian modul sebelumnya mencapai KKM minimal 80.",
+      },
+      {
+        step: "02",
+        title: "Pembaca Materi Terstruktur",
+        detail:
+          "Setiap modul menyajikan Bagian 1, Bagian 2, dan Referensi Tambahan dengan pelacak progres baca yang tersinkron real-time ke server.",
+      },
+      {
+        step: "03",
+        title: "Ujian Akhir & Rotasi Paket Soal (10 PG + 5 Essay)",
+        detail:
+          "Sistem merotasi Set A, Set B, dan Set C pada 3 percobaan awal (dan mengacak soal pada percobaan ke-4+) dengan konfirmasi pengiriman bila ada nomor kosong.",
+      },
+      {
+        step: "04",
+        title: "Umpan Balik Skor, Topik Lemah & Cooldown 60 Detik",
+        detail:
+          "Jika lulus (>= 80), modul berikutnya terbuka otomatis; jika di bawah 80, muncul diagnosa topik lemah, pembahasan, riwayat di /history, dan cooldown 60 detik.",
+      },
+    ],
+    qualityAudit: {
+      title: "Validasi Kualitas Google Lighthouse & Uji Internal Tim (QA TC-01 – TC-06)",
+      summary:
+        "Seluruh 6 skenario QA fungsional (TC-01 s.d. TC-06) lolos pengujian internal tim termasuk keamanan payload GET /exam/start tanpa kebocoran kunci jawaban. Pada validasi Google Lighthouse Desktop & Mobile, performa mencapai 100/97, WCAG Accessibility 91, dan uji Agentic Browsing 2/2.",
+      scores: [
+        { metric: "Performance (Desktop)", before: "100", after: "100" },
+        { metric: "Performance (Mobile)", before: "97", after: "97" },
+        { metric: "Accessibility (WCAG)", before: "91", after: "91" },
+        { metric: "QA Test Cases (TC-01–06)", before: "100", after: "100" },
+      ],
+    },
+    gallery: [
+      { src: "/projects/vinix-academy/01-beranda.jpg", label: "Beranda Dashboard" },
+      { src: "/projects/vinix-academy/02-katalog-modul.jpg", label: "Katalog 10 Modul Progressive Gating" },
+      { src: "/projects/vinix-academy/03-halaman-materi.jpg", label: "Halaman Materi & Slide Modul" },
+      { src: "/projects/vinix-academy/04-ujian-modul.jpg", label: "Evaluasi Akhir Modul" },
+      { src: "/projects/vinix-academy/05-umpan-balik-skor.jpg", label: "Umpan Balik Skor & Cooldown" },
+      { src: "/projects/vinix-academy/06-analisis-pembahasan.jpg", label: "Analisis Topik Lemah & Pembahasan" },
+      { src: "/projects/vinix-academy/07-tampilan-ponsel.jpg", label: "Tampilan Responsif Ponsel", fit: "contain" },
+    ],
+    honestScope: {
+      whatDone: [
+        "Menyusun design system langsung secara code-first dan melakukan slicing antarmuka responsif di React, Vite, serta Tailwind CSS v4 dengan bantuan Antigravity.",
+        "Mengintegrasikan REST API autentikasi, progres belajar, riwayat ujian (/history), serta Evaluator Controls bersama tim Back-End, Database/DevOps, dan QA.",
+      ],
+      limitations: [
+        "Perancangan antarmuka dikerjakan langsung secara code-first di kode (tanpa membuat file mockup Figma terlebih dahulu).",
+        "Pengujian masih terbatas pada skenario QA internal tim (TC-01 s.d. TC-06) serta audit Google Lighthouse; belum dilakukan usability testing ke pengguna eksternal di luar tim maupun penerbitan sertifikat otomatis pasca-10 modul.",
+      ],
+      learnings: [
+        "Menyepakati kontrak REST API & PRD sejak awal memungkinkan Frontend SPA (dengan mock JSON) dikembangkan paralel tanpa menunggu Back-End selesai.",
+        "Validasi kunci jawaban, rubrik essay, dan status gating di sisi server jauh lebih penting dibanding mengandalkan state lokal browser.",
       ],
     },
   },

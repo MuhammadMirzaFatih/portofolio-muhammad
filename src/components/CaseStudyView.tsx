@@ -26,7 +26,12 @@ interface CaseStudyViewProps {
   study: CaseStudyData;
 }
 
-const orderedSlugs: CaseStudySlug[] = ["skillswap", "edutrack-id", "plusfood"];
+const orderedSlugs: CaseStudySlug[] = [
+  "skillswap",
+  "edutrack-id",
+  "plusfood",
+  "vinix7-academy",
+];
 
 export default function CaseStudyView({ study }: CaseStudyViewProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -209,11 +214,13 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
             <section>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {study.metrics.map((m, idx) => {
-                  const pct = m.value.includes("100")
-                    ? 100
-                    : m.value.includes("6,0")
-                    ? (6.0 / 7) * 100
-                    : 95;
+                  const pct =
+                    m.barPercent ??
+                    (m.value.includes("100")
+                      ? 100
+                      : m.value.includes("6,0")
+                      ? (6.0 / 7) * 100
+                      : 95);
                   return (
                     <Reveal key={m.label} variant="bento" delay={idx * 70} className="h-full">
                       <div className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial flex flex-col justify-between gap-4">
@@ -435,54 +442,64 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
                   </div>
                 ))}
               </div>
+            </section>
+          )}
 
-              {study.qualityAudit && (
-                <Reveal variant="fade-up">
-                  <div className="p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial">
-                    <h3 className="text-base sm:text-lg font-bold text-ink-900 mb-2">
-                      {study.qualityAudit.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-5">
-                      {study.qualityAudit.summary}
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      {study.qualityAudit.scores.map((s, sIdx) => {
-                        const beforeNum = Number(s.before);
-                        const afterNum = Number(s.after);
-                        return (
-                          <div
-                            key={s.metric}
-                            className="p-3.5 rounded-xl bg-paper-50 border border-rule-200 flex flex-col justify-between gap-2.5"
-                          >
-                            <div className="flex items-center justify-between gap-2 sm:block sm:text-center">
-                              <div className="text-[11px] text-ink-500 sm:mb-1">{s.metric}</div>
-                              <div className="text-sm sm:text-base font-extrabold text-ink-900">
-                                {s.before === s.after ? (
-                                  <span className="text-emerald-700">{s.after}</span>
-                                ) : (
-                                  <>
-                                    <span className="text-ink-400 line-through font-normal mr-1.5">
-                                      {s.before}
-                                    </span>
-                                    <span className="text-emerald-700">→ {s.after}</span>
-                                  </>
-                                )}
-                              </div>
-                            </div>
-                            <GrowBar
-                              percent={afterNum}
-                              beforePercent={s.before !== s.after ? beforeNum : undefined}
-                              delay={sIdx * 90}
-                              heightClassName="h-1.5"
-                              barClassName="bg-emerald-600"
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </Reveal>
+          {/* Quality / Lighthouse Audit (PlusFood & VINIX7 Academy) */}
+          {study.qualityAudit && (
+            <section className="space-y-6">
+              {!study.usabilityFindings && (
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-widest text-studio-600 font-semibold block mb-2">
+                    04 / Validasi Kualitas &amp; Pengujian
+                  </span>
+                </div>
               )}
+              <Reveal variant="fade-up">
+                <div className="p-6 rounded-2xl bg-white border border-rule-200 shadow-editorial">
+                  <h3 className="text-base sm:text-lg font-bold text-ink-900 mb-2">
+                    {study.qualityAudit.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-5">
+                    {study.qualityAudit.summary}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {study.qualityAudit.scores.map((s, sIdx) => {
+                      const beforeNum = Number(s.before);
+                      const afterNum = Number(s.after);
+                      return (
+                        <div
+                          key={s.metric}
+                          className="p-3.5 rounded-xl bg-paper-50 border border-rule-200 flex flex-col justify-between gap-2.5"
+                        >
+                          <div className="flex items-center justify-between gap-2 sm:block sm:text-center">
+                            <div className="text-[11px] text-ink-500 sm:mb-1">{s.metric}</div>
+                            <div className="text-sm sm:text-base font-extrabold text-ink-900">
+                              {s.before === s.after ? (
+                                <span className="text-emerald-700">{s.after}</span>
+                              ) : (
+                                <>
+                                  <span className="text-ink-400 line-through font-normal mr-1.5">
+                                    {s.before}
+                                  </span>
+                                  <span className="text-emerald-700">→ {s.after}</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                          <GrowBar
+                            percent={afterNum}
+                            beforePercent={s.before !== s.after ? beforeNum : undefined}
+                            delay={sIdx * 90}
+                            heightClassName="h-1.5"
+                            barClassName="bg-emerald-600"
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </Reveal>
             </section>
           )}
 
@@ -490,7 +507,7 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
           <section className="space-y-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-studio-600 font-semibold block mb-2">
-                {study.usabilityFindings ? "05" : "04"} / Galeri Layar Lengkap
+                {study.usabilityFindings || study.qualityAudit ? "05" : "04"} / Galeri Layar Lengkap
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight mb-1">
                 Eksplorasi Seluruh Tampilan ({study.gallery.length} Layar)
@@ -515,7 +532,7 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
                       fill
                       sizes="(max-width: 640px) 100vw, 480px"
                       className={
-                        study.heroFit === "contain"
+                        (shot.fit ?? study.heroFit) === "contain"
                           ? "object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
                           : "object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                       }
@@ -536,7 +553,7 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
           <section className="space-y-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-studio-600 font-semibold block mb-2">
-                {study.usabilityFindings ? "06" : "05"} / Transparansi &amp; Refleksi
+                {study.usabilityFindings || study.qualityAudit ? "06" : "05"} / Transparansi &amp; Refleksi
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-ink-900 tracking-tight">
                 Ruang Lingkup Jujur &amp; Pelajaran
